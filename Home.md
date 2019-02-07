@@ -58,14 +58,17 @@ Let's show some code. From the controller to the domain in just a few lines of c
 #### The Controller
 ```C#
 [HttpGet]
-public async Task<ActionResult<IEnumerable<ToDoItem>>> Get()
+[Route("{status:bool}")]
+public async Task<ActionResult<IEnumerable<ToDoItem>>> GetByStatus(bool status)
 {
-    var result = await _mediator
-        .Send(new ToDoItemsRequest(new AllToDoItems()))
+    var result = await mediator
+        .Send(new ToDoItemsRequest(new ToDoItemsByStatus(status)))
         .ConfigureAwait(false);
 
     if (result != null && result.IsSuccessful)
         return result.ToDoItems.ToList();
+
+    throw new InvalidOperationException("TODO: error handling");
 }
 ```
 
@@ -80,21 +83,31 @@ public class ToDoItemsRequest : IRequest<ToDoItemsResponse>
 }
 ```
 
+#### The Specification
+```C#
+public class ToDoItemsByStatus : Specification<ToDoItem>
+{
+    private readonly bool status;
+    public ToDoItemsByStatus(bool status) =>
+        this.status = status;
+
+    public override Expression<Func<ToDoItem, bool>> AsExpression() =>
+        item => item.IsDone == status;
+}
+```
+
 #### The Handler
 ```C#
 public class ToDoItemsHandler : IRequestHandler<ToDoItemsRequest, ToDoItemsResponse>
 {
-    private readonly IRepository<ToDoItem> _repository;
+    private readonly IRepository<ToDoItem> repository;
 
     public ToDoItemsHandler(IRepository<ToDoItem> repository) =>
-        _repository = repository;
+        this.repository = repository;
 
     public async Task<ToDoItemsResponse> Handle(ToDoItemsRequest request, CancellationToken cancellationToken)
     {
-        var response = await _repository
-        .GetItemsAsync(request.Specification)
-        .ConfigureAwait(false);
-
+        var response = await repository.GetItemsAsync(request.Specification).ConfigureAwait(false);
         if (response != null)
             return new ToDoItemsResponse(response);
 
@@ -103,13 +116,15 @@ public class ToDoItemsHandler : IRequestHandler<ToDoItemsRequest, ToDoItemsRespo
 }
 ```
 
-#### The Specification
+#### The Repository
 ```C#
-public class AllToDoItems : Specification<ToDoItem>
-{
-    public override Expression<Func<ToDoItem, bool>> AsExpression() =>
-        item => true;
-}
+public async Task<IEnumerable<TEntity>> GetItemsAsync(ISpecification<TEntity> specification) =>
+    await dbContext
+    .Set<TEntity>()
+    .ExeSpec(specification)
+    .ToListAsync()
+    .ConfigureAwait(false);
+
 ```
 
 # Unit testing
