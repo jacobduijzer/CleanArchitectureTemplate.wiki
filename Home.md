@@ -1,1 +1,1 @@
-Welcome to the CleanArchitectureTemplate wiki!
+A dotnet core template to start a clean architecture project. There are many ways of implementing Clean Architecture and the aim of this project is simple: help people to get an idea of the project setup. 
