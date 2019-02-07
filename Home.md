@@ -19,3 +19,7 @@ After creating a `cleanarchitectureproject` a solution will be created with a nu
 ![Screenshot of the new project](artwork/somefancyproject.png)
 
 Please read the other pages in this wiki to learn more about the different projects. For now, just start the project and look around. There are two "UI's" for this project: an MVC.NET project and an WebApi project.
+
+# Clean Architecture
+
+One of the first results when searching for "Clean Architecture" online is a [blog post](http://blog.cleancoder.com/uncle-bob/2012/08/13/the-clean-architecture.html) from Robert C. Martin (Uncle Bob). 
