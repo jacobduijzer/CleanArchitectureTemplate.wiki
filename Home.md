@@ -45,7 +45,80 @@ The Mediator pattern can be used to implement [use cases](http://www.plainionist
 
 # The Specification pattern
 
+The Specification pattern is a pattern that can be used to encapsulate some piece of domain knowledge into a single unit and reuse it in different parts of the code base.
 
+- [Specification pattern: C# implementation](https://enterprisecraftsmanship.com/2016/02/08/specification-pattern-c-implementation/)
+
+The Specification pattern is an easy way to create reusable database queries without leaking business and domain logic to outer layers. 
+
+# An example
+
+Let's show some code. From the controller to the domain in just a few lines of code:
+
+#### The Controller
+```
+[HttpGet]
+public async Task<ActionResult<IEnumerable<ToDoItem>>> Get()
+{
+    var result = await _mediator
+        .Send(new ToDoItemsRequest(new AllToDoItems()))
+        .ConfigureAwait(false);
+
+    if (result != null && result.IsSuccessful)
+        return result.ToDoItems.ToList();
+}
+```
+
+#### The Request
+```
+public class ToDoItemsRequest : IRequest<ToDoItemsResponse>
+{
+    public readonly ISpecification<ToDoItem> Specification;
+
+    public ToDoItemsRequest(ISpecification<ToDoItem> specification) =>
+        Specification = specification;
+}
+```
+
+#### The Handler
+```
+public class ToDoItemsHandler : IRequestHandler<ToDoItemsRequest, ToDoItemsResponse>
+{
+    private readonly IRepository<ToDoItem> _repository;
+
+    public ToDoItemsHandler(IRepository<ToDoItem> repository) =>
+        _repository = repository;
+
+    public async Task<ToDoItemsResponse> Handle(ToDoItemsRequest request, CancellationToken cancellationToken)
+    {
+        var response = await _repository
+        .GetItemsAsync(request.Specification)
+        .ConfigureAwait(false);
+
+        if (response != null)
+            return new ToDoItemsResponse(response);
+
+        return new ToDoItemsResponse(false);
+    }
+}
+```
+
+#### The Specification
+```
+public class AllToDoItems : Specification<ToDoItem>
+    {
+        public override Expression<Func<ToDoItem, bool>> AsExpression() =>
+            item => true;
+    }
+```
+
+# Unit testing
+
+// TODO
+
+# Integration testing
+
+// TODO
 
 # Links
 
