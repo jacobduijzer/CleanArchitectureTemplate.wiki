@@ -22,4 +22,27 @@ Please read the other pages in this wiki to learn more about the different proje
 
 # Clean Architecture
 
-One of the first results when searching for "Clean Architecture" online is a [blog post](http://blog.cleancoder.com/uncle-bob/2012/08/13/the-clean-architecture.html) from Robert C. Martin (Uncle Bob). 
+One of the first results when searching for "Clean Architecture" online is a [blog post](http://blog.cleancoder.com/uncle-bob/2012/08/13/the-clean-architecture.html) from Robert C. Martin (Uncle Bob). The goal of this wiki is not to explain all ins and outs of Clean Architecture so please read his blog post. There are some other links in the [README](https://github.com/jacobduijzer/CleanArchitectureTemplate) too.
+
+# Command Query Responsibility Segregation (CQRS)
+
+Although Clean Architecture do not need to follow the CQRS principle, it can help keeping your code and solution clean and easier to maintain. It is often 
+named as together with Domain Driven Design and Clean Architecture. 
+
+With CQRS Commands and Queries are strictly separated. This way, a Command changes the state of the application but will not return data. A Query will return data but it will not change the state. 
+
+- [Command Query Responsibility Segregatio (Martin Fowler)](https://martinfowler.com/bliki/CQRS.html)
+
+In this project setup CQRS is not really used but it is possible to implement with the used package [Mediatr](https://github.com/jbogard/MediatR).
+
+# The Mediator pattern
+
+The mediator pattern can be used to enforce a CQRS architecture but it can also help with a clean architecture. The Mediator pattern ensures that components do not call each other directly but it defines how different objects interact with each other. 
+
+- [Can CQRS pattern exist without mediator pattern?](https://softwareengineering.stackexchange.com/questions/371265/can-cqrs-pattern-exist-without-mediator-pattern)
+
+The Mediator pattern can be used to implement [use cases](http://www.plainionist.net/Implementing-Clean-Architecture-UseCases/) in a clean architecture.
+
+# Links
+
+
