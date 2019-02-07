@@ -12,4 +12,8 @@ This will install the new template. The next step is to start a new project:
 ```
 dotnet new  cleanarchitectureproject -n SomeFancyNamespace
 ```
+# The new project
+
+After creating a `cleanarchitectureproject` a solution will be created with a number of projects:
+
 
