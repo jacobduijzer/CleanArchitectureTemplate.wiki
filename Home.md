@@ -1,1 +1,15 @@
 A dotnet core template to start a clean architecture project. There are many ways of implementing Clean Architecture and the aim of this project is simple: help people to get an idea of the project setup. 
+
+# Setup
+
+To install the template so you can use it with `dotnet new`, open a command prompt and type the following command:
+
+```
+dotnet new --install JacobsApps.CleanArchitectureProjectTemplate.CSharp 
+```
+This will install the new template. The next step is to start a new project:
+
+```
+dotnet new  cleanarchitectureproject -n SomeFancyNamespace
+```
+
