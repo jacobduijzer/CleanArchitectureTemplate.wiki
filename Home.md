@@ -16,5 +16,5 @@ dotnet new  cleanarchitectureproject -n SomeFancyNamespace
 
 After creating a `cleanarchitectureproject` a solution will be created with a number of projects:
 
-
+![Screenshot of the new project](artwork/somefancyproject.png)
 
