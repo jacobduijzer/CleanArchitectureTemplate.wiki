@@ -56,7 +56,7 @@ The Specification pattern is an easy way to create reusable database queries wit
 Let's show some code. From the controller to the domain in just a few lines of code:
 
 #### The Controller
-```
+```C#
 [HttpGet]
 public async Task<ActionResult<IEnumerable<ToDoItem>>> Get()
 {
@@ -70,7 +70,7 @@ public async Task<ActionResult<IEnumerable<ToDoItem>>> Get()
 ```
 
 #### The Request
-```
+```C#
 public class ToDoItemsRequest : IRequest<ToDoItemsResponse>
 {
     public readonly ISpecification<ToDoItem> Specification;
@@ -81,7 +81,7 @@ public class ToDoItemsRequest : IRequest<ToDoItemsResponse>
 ```
 
 #### The Handler
-```
+```C#
 public class ToDoItemsHandler : IRequestHandler<ToDoItemsRequest, ToDoItemsResponse>
 {
     private readonly IRepository<ToDoItem> _repository;
@@ -104,12 +104,12 @@ public class ToDoItemsHandler : IRequestHandler<ToDoItemsRequest, ToDoItemsRespo
 ```
 
 #### The Specification
-```
+```C#
 public class AllToDoItems : Specification<ToDoItem>
-    {
-        public override Expression<Func<ToDoItem, bool>> AsExpression() =>
-            item => true;
-    }
+{
+    public override Expression<Func<ToDoItem, bool>> AsExpression() =>
+        item => true;
+}
 ```
 
 # Unit testing
