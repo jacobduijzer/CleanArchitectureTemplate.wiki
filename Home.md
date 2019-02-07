@@ -53,7 +53,7 @@ The Specification pattern is an easy way to create reusable database queries wit
 
 # An example
 
-Let's show some code. From the controller to the domain in just a few lines of code:
+Let's show some code. From the controller to the domain in just a few lines of code. Although this is a fairly simple use case, it shows how thin every layer is. Just a minimum number of lines of code. 
 
 #### The Controller
 ```C#
