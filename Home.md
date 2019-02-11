@@ -18,7 +18,12 @@ After creating a `cleanarchitectureproject` a solution will be created with a nu
 
 ![Screenshot of the new project](artwork/somefancyproject.png)
 
-Please read the other pages in this wiki to learn more about the different projects. For now, just start the project and look around. There are two "UI's" for this project: an MVC.NET project and an WebApi project.
+Please read the other pages in this wiki to learn more about Clean Architecture and the theory behind the structure of this project. For now, just start the project and look around. There are two "UI's" for this project: an MVC.NET project and an WebApi project. 
+
+
+
+
+
 
 
 
