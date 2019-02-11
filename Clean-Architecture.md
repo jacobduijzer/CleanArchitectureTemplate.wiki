@@ -1,5 +1,3 @@
-# Clean Architecture
-
 One of the first results when searching for "Clean Architecture" online is a [blog post](http://blog.cleancoder.com/uncle-bob/2012/08/13/the-clean-architecture.html) from Robert C. Martin (Uncle Bob). The goal of this wiki is not to explain all ins and outs of Clean Architecture so please read his blog post. There are some other links in the [README](https://github.com/jacobduijzer/CleanArchitectureTemplate) too.
 
 # Command Query Responsibility Segregation (CQRS)
