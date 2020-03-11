@@ -1,3 +1,9 @@
+# Introduction
+
+This nuget package can be used to create a "Clean Architecture" project, eighter with or without sample code. There are different options (api, web, blazer) which will be explained in detail here. 
+
+
+
 A dotnet core template to start a clean architecture project. There are many ways of implementing Clean Architecture and the aim of this project is simple: help people to get an idea of the project setup. 
 
 # Setup
